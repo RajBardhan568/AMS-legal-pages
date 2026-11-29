@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Deletion Request | KripaVerse</title>
+<style>
+:root{--blue:#1558c8;--navy:#102b55;--ink:#263449;--muted:#62728a;--bg:#f3f7fd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#103d8e,#2878e5);color:white;padding:44px 20px}
+.wrap{max-width:760px;margin:auto}
+.brand{font-size:13px;font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(29px,5vw,40px);line-height:1.2;margin:12px 0}
+main{max-width:760px;margin:28px auto;padding:0 16px 48px}
+.card{background:white;border:1px solid #e1e8f2;border-radius:16px;padding:clamp(22px,4vw,36px);box-shadow:0 8px 28px #1937600d}
+h2{color:var(--navy);font-size:20px;margin:26px 0 8px}
+h2:first-child{margin-top:0}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input,textarea{width:100%;padding:13px;border:1px solid #cbd6e5;border-radius:9px;font:inherit}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:16px}
+.note{background:#fff8e8;border:1px solid #f0d99e;border-radius:10px;padding:14px;font-size:14px;margin:18px 0}
+.small{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 28px}
+a{color:var(--blue);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">KripaVerse</div>
+<h1>Account Deletion Request</h1>
+<div>Attendance Management System</div>
+</div></header>
+<main><section class="card">
+<h2>Request deletion of your account</h2>
+<p>You can delete your account from the Account Settings section inside the KripaVerse Attendance Management System app. If you cannot access the app, you may contact us using the email address below to request account deletion.</p>
+
+<div class="note"><strong>Important:</strong> Submitting a request does not itself delete your account. We will verify the request and process it. Do not include your password, OTP, or other login secrets in your request.</div>
+
+<form id="requestForm">
+<label for="email">Registered account email</label>
+<input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="details">Optional details</label>
+<textarea id="details" name="details" rows="3" placeholder="Tell us if you cannot access your account. Do not include passwords or OTPs."></textarea>
+<button type="submit">Prepare deletion request email</button>
+</form>
+<p class="small">This button opens your email application with a pre-filled request. You must send the email to submit the request.</p>
+
+<h2>What data is deleted?</h2>
+<p>After the request is verified and processed, the account and associated personal information in our application database are deleted. The profile photograph associated with the account is also requested to be deleted from Cloudinary. Certain information may be retained where required by applicable law.</p>
+
+<h2>How long does deletion take?</h2>
+<p>We will review and process valid requests within the period required by applicable law. If any information must be retained, we will restrict it to the applicable legal purpose and retention period.</p>
+
+<h2>Contact</h2>
+<p><strong>Developer:</strong> KripaVerse<br>
+<strong>App:</strong> Attendance Management System<br>
+<strong>Account deletion email:</strong> <a id="contactLink" href="mailto:rajbardhan568@gmail.com">rajbardhan568@gmail.com</a></p>
+
+<div class="note"><strong>Publisher setup required:</strong> Replace <code>rajbardhan568@gmail.com</code> in this HTML file with your monitored official support email before publishing. Confirm that this inbox is monitored and that requests are actually processed. This page is not operational until the placeholder is replaced.</div>
+</section></main>
+<footer>© 2026 KripaVerse</footer>
+<script>
+const SUPPORT_EMAIL = "rajbardhan568@gmail.com";
+document.getElementById("requestForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const details = document.getElementById("details").value.trim();
+  const subject = encodeURIComponent("Account deletion request - KripaVerse Attendance Management System");
+  const body = encodeURIComponent("Please process deletion of my KripaVerse Attendance Management System account.\n\nRegistered account email: " + email + "\n\nAdditional details: " + (details || "None") + "\n\nI understand that this request will be verified before processing.");
+  if (SUPPORT_EMAIL === "rajbardhan568@gmail.com") {
+    alert("The account deletion page has not been configured yet. Please replace the support email placeholder before publishing.");
+    return;
+  }
+  window.location.href = "mailto:" + SUPPORT_EMAIL + "?subject=" + subject + "&body=" + body;
+});
+</script>
+</body></html>
